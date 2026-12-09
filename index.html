@@ -113,13 +113,13 @@ function build(p){
   // ٢) المؤشرات: أزرار بيضاء تحت الاسم
   items.push([el(`<div class="pills">${p.k.map(k=>box(`<div class="pill"><span><i></i>${k[0]}</span><b>${k[1]}</b></div>`,step())).join('')}</div>`),723,40,0]);
   // ٣) آخر متابعة: تحت البطاقة بعرضها
-  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),810,-325,0]);
+  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),810,-385,0]);
   // ٤) صف الأيقونات أسفل الكل
   const xs=[1042,926,810,694,578];
   p.ic.forEach((c,i)=>items.push([el(box(`<div class="ic"><i>${I[c[0]]}</i><b>${c[1]}</b><span>${c[2]}</span></div>`,step(),true)),xs[i],-160,0]));
   // ٥) لوحة المعالم واقفة ومائلة يسار الكل
   const ms=p.ms.map(m=>`<div class="ms"><span class="t">${m[0]}</span><span class="br"><u style="width:${m[2]}%"></u></span><b>${ar(m[2])}٪</b></div>`).join('');
-  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div><div class="mg">${ms}</div></div>`,step()),'board3d'),0,-330-.58*(200+Math.ceil(p.ms.length/2)*52)/2,0]);
+  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div><div class="mg">${ms}</div></div>`,step()),'board3d'),0,-370-.58*(200+Math.ceil(p.ms.length/2)*52)/2,0]);
   return items;
 }
 
