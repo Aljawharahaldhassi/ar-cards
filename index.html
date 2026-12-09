@@ -3,47 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>بطاقات المشاريع بالواقع المعزز</title>
+<title>المشاريع الوزارية بالواقع المعزز</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap');
-@font-face{font-family:Amiri;src:url(fonts/amiri-700.woff2) format('woff2');font-weight:700}
-html,body{margin:0;height:100%;overflow:hidden;background:#07121F;font-family:"Sakkal Majalla","Noto Naskh Arabic",serif;color:#fff}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&display=swap');
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:"Noto Kufi Arabic",sans-serif;color:#10283F}
 #ar{position:fixed;inset:0}
-#start{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 35%,#24395A,#15263F 55%,#0C1828);border-bottom:8px solid #C9AE6A}
-#start h1{font:700 clamp(30px,7vw,48px)/1.3 Amiri,serif;color:#D2B97A;margin:0}
-#start .org{color:#C9D5E3;font-size:16px}
-#start p{margin:0;max-width:30em;line-height:1.8;color:#C9D5E3;font-size:18px}
-#go{font:700 20px "Noto Kufi Arabic",sans-serif;background:#C9AE6A;color:#10283F;border:0;border-radius:10px;padding:14px 40px;min-height:56px;cursor:pointer}
-#start small{color:#8FA4BC;font-size:14px}
-#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(7,18,31,.78);border:1px solid rgba(181,154,87,.6);padding:10px 20px;border-radius:30px;font-size:17px;display:none;white-space:nowrap}
+#start{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#fff}
+#start .org{color:#5B6B7F;font-size:15px;line-height:1.8}
+#start h1{font-size:clamp(26px,6vw,38px);margin:0}
+#start p{margin:0;max-width:28em;line-height:1.9;color:#33415c;font-size:17px}
+.gos{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.go{font:700 19px "Noto Kufi Arabic",sans-serif;background:#10283F;color:#fff;border:0;border-radius:40px;padding:14px 44px;min-height:56px;cursor:pointer}
+#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(255,255,255,.92);color:#10283F;padding:10px 22px;border-radius:30px;font-size:16px;display:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #hint.on{display:block}
-.frame{position:fixed;inset:18% 12%;z-index:9;border:3px dashed rgba(233,217,168,.55);border-radius:24px;display:none;pointer-events:none}
-.frame.on{display:block}
-/* لوحات الواقع المعزز */
-.p{width:540px;font-family:"Noto Naskh Arabic",serif;direction:rtl;color:#EAF2FB}
-.p .in{background:linear-gradient(170deg,#1E3352,#10233B);border:3px solid #C9AE6A;outline:2px solid rgba(201,174,106,.45);outline-offset:-14px;border-radius:14px;padding:34px 40px 30px;box-shadow:0 18px 40px rgba(0,0,0,.45);border-bottom:12px solid #C9AE6A;opacity:0;transform:scale(.4) translateY(60px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,1.3,.4,1)}
-.p.show .in{opacity:1;transform:none}
-.p h2{font:700 66px/1.3 Amiri,serif;margin:0 0 10px;color:#D2B97A;text-align:center}
-.p .org2{font-size:28px;color:#C9D5E3;text-align:center;margin:0}
-.p .chips{text-align:center}
-.p .cap{font:700 40px Amiri,serif;color:#D2B97A;margin:0 0 6px;text-align:center}
-.chip{display:inline-block;font-size:28px;padding:2px 22px;border-radius:6px;border:2px solid rgba(201,174,106,.6);color:#F2E2B2;margin:6px 4px 0}
-.chip.g{color:#fff}
-.big{font:700 150px/1 "Noto Kufi Arabic",sans-serif;color:#fff;text-align:center}
-.ringw{position:relative;width:400px;height:400px;margin:0 auto}
-.ringw svg{position:absolute;inset:0}
-.ringw .big{position:absolute;inset:0;display:grid;place-items:center;font-size:120px}
-.ringl{text-align:center;font:700 40px Amiri,serif;color:#D2B97A;margin-top:6px}
-.kp{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid rgba(201,174,106,.3);padding:14px 0}
-.kp:last-child{border:0}
-.kp b{font:700 54px "Noto Kufi Arabic",sans-serif;color:#fff;white-space:nowrap}
-.kp span{font-size:30px;line-height:1.4}
-.bar{display:flex;gap:6px;height:40px;margin:14px 0 10px}
-.bar i{display:block;border-radius:3px;background:#2B4466;position:relative;overflow:hidden}
-.bar i u{position:absolute;inset:0 0 0 auto;background:var(--c)}
-.row{display:flex;justify-content:space-between;font-size:30px;margin-top:10px}
-.row b{font:700 40px "Noto Kufi Arabic",sans-serif;color:#F2E2B2}
-.note{font-size:28px;line-height:1.6;color:#D6E3F1;margin-top:12px}
+#sw{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:21;display:none;background:#fff;border-radius:30px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+#sw a{font:600 14px "Noto Kufi Arabic",sans-serif;color:#10283F;text-decoration:none;padding:7px 16px;border-radius:26px;white-space:nowrap}
+#sw a.on{background:#10283F;color:#fff}
+
+/* تخطيط مرتب على شبكة حول البطاقة مثل فيديو بطاقة الأعمال */
+.el{direction:rtl;font-family:"Noto Kufi Arabic",sans-serif;color:#fff}
+.pop{opacity:0;transform:scale(.15) translateY(40px);transition:opacity .5s ease,transform .75s cubic-bezier(.18,1.45,.4,1)}
+.show .pop{opacity:1;transform:none}
+.float{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.shadow{filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.head{display:flex;align-items:center;gap:34px;width:760px}
+.disc{flex:none;width:220px;height:220px;border-radius:50%;background:#fff;color:#10283F;display:grid;place-items:center;position:relative}
+.disc svg{position:absolute;inset:0}
+.disc b{font-size:64px;line-height:1}
+.disc small{position:absolute;bottom:40px;font-size:20px;color:#5B6B7F}
+.ttl h2{margin:0;font-size:68px;line-height:1.2;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.ttl div{font-size:28px;opacity:.95;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pills{width:700px}
+.pill{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#fff;color:#10283F;border-radius:60px;padding:14px 34px;margin:0 0 18px;font-size:27px}
+.pill b{font-size:34px;white-space:nowrap;color:#10283F}
+.pill i{font-style:normal;display:inline-block;width:14px;height:14px;border-radius:50%;background:#C9AE6A;margin-inline-end:12px}
+.note{width:1000px;background:#fff;color:#10283F;border-radius:22px;padding:26px 34px}
+.note .tp{display:flex;justify-content:space-between;align-items:center;font-size:24px;color:#5B6B7F;margin-bottom:8px}
+.note .tp b{color:#10283F;font-size:30px}
+.note p{margin:0;font-size:28px;line-height:1.75}
+.note .tag{display:inline-block;background:#F4EFE1;color:#7A6326;border-radius:30px;padding:2px 18px;font-size:22px}
+.ic{width:200px;text-align:center}
+.ic i{display:grid;place-items:center;width:140px;height:140px;margin:0 auto 12px;border-radius:50%;background:#fff}
+.ic svg{width:64px;height:64px}
+.ic b{display:block;font-size:36px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.ic span{font-size:23px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.board{width:640px;background:#fff;color:#10283F;border-radius:22px;padding:28px 30px}
+.board h3{margin:0 0 4px;font-size:34px}
+.board .sm{font-size:21px;color:#5B6B7F;margin-bottom:14px}
+.ms{display:grid;grid-template-columns:1fr 150px 70px;gap:12px;align-items:center;font-size:20px;padding:7px 0;border-bottom:1px solid #EEF1F5}
+.ms .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms .br{height:12px;border-radius:12px;background:#E6EBF1;overflow:hidden}
+.ms .br u{display:block;height:100%;background:#C9AE6A;border-radius:12px}
+.ms b{font-size:20px;text-align:left}
 </style>
 <script type="importmap">{"imports":{"three":"./libs/three.module.js","three/addons/":"./libs/addons/"}}</script>
 </head>
@@ -51,66 +62,76 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07121F;font-family:"S
 <div id="start">
   <div class="org">الإدارة العامة للتعليم بمنطقة القصيم · إدارة التطوير والتحول<br>قسم المشاريع والتحول المؤسسي</div>
   <h1>المشاريع الوزارية</h1>
-  <p>وجّه كاميرا الجوال إلى بطاقة المشروع المطبوعة، فتظهر حولها نسبة الإنجاز والمؤشرات والمعالم.</p>
-  <button id="go">تشغيل الكاميرا</button>
-  <small>يُسمح للمتصفح باستخدام الكاميرا عند الطلب · بطاقتا المدرسة المركزية والتدخلات العاجلة</small>
+  <p>اختر المشروع، ثم أمسك الجوال بالعرض ووجّه الكاميرا إلى بطاقته كاملة حتى تملأ الشاشة، فتظهر بياناته حولها تباعًا.</p>
+  <div class="gos"><button class="go" data-k="0">المدرسة المركزية</button><button class="go" data-k="1">التدخلات العاجلة</button></div>
 </div>
+<div id="sw"><a href="#" data-k="0">المدرسة المركزية</a><a href="#" data-k="1">التدخلات العاجلة</a></div>
 <div id="ar" dir="ltr"></div>
-<div class="frame" id="frame"></div>
-<div id="hint">ضع البطاقة داخل الإطار</div>
+<div id="hint">أمسك الجوال بالعرض وقرّبه حتى تملأ البطاقة الشاشة</div>
 
 <script type="module">
-import * as THREE from 'three';
 import {CSS3DObject} from 'three/addons/renderers/CSS3DRenderer.js';
 import {MindARThree} from './libs/mindar-image-three.prod.js';
 
-const AD="٠١٢٣٤٥٦٧٨٩",ar=v=>String(v).replace(/\d/g,d=>AD[d]).replace(/\./g,"٫");
+const I={
+ flag:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M5 2h2v20H5zM8 3h11l-2.5 4L19 11H8z"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M6 2h9l5 5v15H6zM14 3v5h5"/><path d="M9 12h8v1.6H9zM9 15.5h8v1.6H9z" fill="#fff"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M3 20h18v2H3zM5 11h3v8H5zM10.5 6h3v13h-3zM16 13h3v6h-3z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M4 5h16v16H4zM7 2h2v5H7zM15 2h2v5h-2z"/><path d="M6 10h12v9H6z" fill="#fff"/><path d="M8 12h3v3H8z"/></svg>',
+ school:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M12 2 2 8l10 6 10-6zM5 11v6l7 4 7-4v-6l-7 4z"/></svg>'
+};
 const P=[
- {title:"المدرسة المركزية",phase:"التنفيذ والمتابعة",status:"قيد التنفيذ",a:"#17A2A2",actual:59,msDone:6,msAll:8,outDone:5,outAll:5,
-  ms:[[10,100],[10,100],[5,100],[5,100],[10,100],[25,12],[20,4],[15,100]],
+ {title:"المدرسة المركزية",sub:"التنفيذ والمتابعة · قيد التنفيذ",actual:59,
   k:[["الالتحاق: مسار المعلم المركزي","٤٨٪"],["الالتحاق: مسار المعلم الميسر","٣٤٪"],["المستوفون لكامل البرامج","٦٪"],["استكمال برنامج التفكير الناقد","١٩٪"]],
-  last:"التقرير الثالث · ٧ ديسمبر ٢٠٢٦",note:"حصر بالاسم: ٢٧ معلمًا في المدرسة المركزية، و٥٣ مرشحًا، و٢١٧ منسوبًا في ٢٣ مدرسة ملحقة."},
- {title:"التدخلات العاجلة",phase:"التنفيذ والمتابعة",status:"قيد التنفيذ",a:"#C9772E",actual:62,msDone:7,msAll:16,outDone:6,outAll:7,
-  ms:[[16,100],[5,100],[5,100],[5,100],[11,100],[5,100],[7,100],[9,0],[4,0],[3,0],[5,0],[4,0],[3,0],[4,0],[10,80],[4,0]],
-  k:[["المدارس المستهدفة","٢٧٦"],["إنجاز الخطط التصحيحية","٦٦٪"],["متوسط الاختبار التشخيصي","٤٧٫٣٪"],["نتائج نافس لمدارس المبادرة","٢٤٫٧٪"]],
-  last:"آخر متابعة · ٢١ نوفمبر ٢٠٢٦",note:"٢٧٦ مدرسة في ١٢ محافظة: ١١٩ انطلاق، و٨٧ تقدم، و٧٠ غير مقيّمة."}
+  note:{t:"آخر متابعة: التقرير الثالث",d:"٧ ديسمبر ٢٠٢٦",x:"حصرٌ بالاسم لـ٢٧ معلمًا في المدرسة المركزية و٥٣ مرشحًا و٢١٧ منسوبًا في ٢٣ مدرسة ملحقة. ارتفع الالتحاق في نوفمبر إلى ٤٨٫١٪ لمسار المعلم المركزي و٣٤٫٠٪ لمسار المعلم الميسر."},
+  ic:[["flag","٦ من ٨","معالم مكتملة"],["doc","٥ من ٥","مخرجات منجزة"],["chart","٣","تقارير متابعة"],["school","٢٣","مدرسة ملحقة"],["cal","٧ ديسمبر","آخر تقرير"]],
+  ms:[["حصر المستهدفين واعتماد خط الأساس",10,100],["تحليل الفجوات واعتماد خطة إغلاقها",10,100],["فتح برنامج التفكير الناقد",5,100],["إصدار التقرير الثاني",5,100],["معالجة صلاحيات التسجيل",10,100],["استيفاء المعلمين المركزيين للبرامج",25,12],["استيفاء الميسرين للبرامج",20,4],["التحقق من الإتمام والتقرير الثالث",15,100]]},
+ {title:"التدخلات العاجلة",sub:"التنفيذ والمتابعة · قيد التنفيذ",actual:62,
+  k:[["إنجاز الخطط التصحيحية","٦٦٪"],["المدارس المصنفة في مستوى «تقدم»","٣٢٪"],["متوسط الاختبار التشخيصي","٤٧٫٣٪"],["نتائج نافس لمدارس المبادرة","٢٤٫٧٪"]],
+  note:{t:"آخر متابعة: الزيارات الميدانية",d:"٢١ نوفمبر ٢٠٢٦",x:"بطاقات لتيسير الزيارات الميدانية لـ٢٧٦ مدرسة في ١٢ محافظة: ١١٩ في مستوى انطلاق، و٨٧ في مستوى تقدم، و٧٠ غير مقيّمة. وارتفعت نتائج نافس من ٢٢٫٤٪ إلى ٢٤٫٧٪."},
+  ic:[["school","٢٧٦","مدرسة مستهدفة"],["flag","٧ من ١٦","معالم مكتملة"],["doc","٦ من ٧","مخرجات منجزة"],["chart","٥٨","خطة تصحيحية"],["cal","٢١ نوفمبر","آخر متابعة"]],
+  ms:[["اعتماد المدارس وتصنيفها",16,100],["التشخيص التفصيلي",5,100],["رفع الجاهزية للعام الدراسي",5,100],["قرار حيال كل مدرسة",5,100],["اعتماد خطط الدعم الإشرافي",11,100],["تنمية الكفايات المهنية",5,100],["تثبيت تنفيذ خطط التدخل",7,100],["تعميق التدخلات",9,0],["تطوير الخطط العلاجية",4,0],["مراجعة منتصف المسار",3,0],["إطار الخطط الدراسية المرنة",5,0],["توجيه التدخلات نحو التحصيل",4,0],["الاستعداد لاختبارات نافس",3,0],["قياس أثر المبادرة",4,0],["دروس التقوية",10,80],["خطة الاستدامة والتطوير",4,0]]}
 ];
-const C=2*Math.PI*170;
-const panel=(html,a)=>{const d=document.createElement('div');d.className='p';d.style.setProperty('--a',a);d.innerHTML=`<div class="in">${html}</div>`;return d};
+const AD="٠١٢٣٤٥٦٧٨٩",ar=v=>String(v).replace(/\d/g,d=>AD[d]);
+const C=2*Math.PI*100;
+const el=(html,cls='')=>{const d=document.createElement('div');d.className='el '+cls;d.innerHTML=html;return d};
+const box=(inner,delay,fl)=>`<div class="pop" style="transition-delay:${delay}s"><div class="shadow${fl?' float':''}" style="animation-delay:${delay}s">${inner}</div></div>`;
+
 function build(p){
-  const col=x=>x>=100?"#C9AE6A":x>0?"#8FB3D9":"#2B4466";
-  const top=panel(`<p class="org2">قسم المشاريع والتحول المؤسسي</p><h2>${p.title}</h2><div class="chips"><span class="chip">${p.phase}</span><span class="chip g">${p.status}</span></div>`,p.a);
-  const left=panel(`<div class="ringw"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="170" fill="none" stroke="#2B4466" stroke-width="30"/><circle class="arc" cx="200" cy="200" r="170" fill="none" stroke="#C9AE6A" stroke-width="30" stroke-linecap="butt" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 200 200)" style="transition:stroke-dashoffset 1.6s cubic-bezier(.3,.8,.3,1) .4s"/></svg><div class="big">${ar(p.actual)}٪</div></div><div class="ringl">المنجز فعليًا</div>`,"#B59A57");
-  const right=panel(`<p class="cap">المؤشرات</p>${p.k.map(k=>`<div class="kp"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}`,p.a);
-  const bottom=panel(`<p class="cap">المعالم بأوزانها (المجموع ١٠٠)</p><div class="bar">${p.ms.map(m=>`<i style="flex:${m[0]};--c:${col(m[1])}"><u style="width:${m[1]}%"></u></i>`).join('')}</div><div style="font-size:24px;color:#C9D5E3;text-align:center"><span style="color:#C9AE6A">■</span> مكتمل  <span style="color:#8FB3D9">■</span> جارٍ  <span style="color:#4A6488">■</span> لم يبدأ</div>
-   <div class="row"><span>معالم مكتملة بشاهد</span><b>${ar(p.msDone)} من ${ar(p.msAll)}</b></div><div class="row"><span>مخرجات منجزة</span><b>${ar(p.outDone)} من ${ar(p.outAll)}</b></div>
-   <div class="note"><b style="color:#F2E2B2">${p.last}</b><br>${p.note}</div>`,p.a);
-  return [top,left,right,bottom];
+  let t=0.15;const step=()=>{const v=t;t+=0.16;return v};
+  const items=[];
+  // ١) الدائرة والاسم: يسار البطاقة في صفها نفسه
+  items.push([el(box(`<div class="head"><div class="disc"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#E6EBF1" stroke-width="12"/><circle class="arc" cx="110" cy="110" r="100" fill="none" stroke="#C9AE6A" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1.5s ease .6s"/></svg><b>${ar(p.actual)}٪</b><small>المنجز فعليًا</small></div><div class="ttl"><h2>${p.title}</h2><div>${p.sub}</div></div></div>`,step())),-560-380,0,0]);
+  // ٢) المؤشرات: أزرار بيضاء تحت الاسم
+  items.push([el(`<div class="pills">${p.k.map(k=>box(`<div class="pill"><span><i></i>${k[0]}</span><b>${k[1]}</b></div>`,step())).join('')}</div>`),-560-350,-125-50-205,0]);
+  // ٣) آخر متابعة: تحت البطاقة بعرضها
+  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),0,-125-50-190,0]);
+  // ٤) صف الأيقونات أسفل الكل
+  const xs=[380,40,-300,-640,-980];
+  p.ic.forEach((c,i)=>items.push([el(box(`<div class="ic"><i>${I[c[0]]}</i><b>${c[1]}</b><span>${c[2]}</span></div>`,step(),true)),xs[i],-125-50-420-60-150,0]));
+  // ٥) لوحة المعالم واقفة ومائلة يسار الكل
+  const ms=p.ms.map(m=>`<div class="ms"><span class="t">${m[0]}</span><span class="br"><u style="width:${m[2]}%"></u></span><b>${ar(m[2])}٪</b></div>`).join('');
+  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div>${ms}</div>`,step()),'board3d'),-1700,-330,160]);
+  return items;
 }
 
-const mind=new MindARThree({container:document.getElementById('ar'),imageTargetSrc:'./targets.mind',maxTrack:1,uiScanning:'no',uiLoading:'yes',filterMinCF:0.0001,filterBeta:0.001});
-const {renderer,cssRenderer,scene,cssScene,camera}=mind;
-Object.assign(cssRenderer.domElement.style,{position:'absolute',top:'0',left:'0',zIndex:'5',pointerEvents:'none',direction:'ltr'});cssRenderer.domElement.setAttribute('dir','ltr');
-let seen=0;const objs=[];
-// مواضع اللوحات حول البطاقة (عرض البطاقة = ١٠٠٠ وحدة)
-const LAND=[[0,540,0,1],[-830,0,60,1],[830,0,60,1],[0,-590,0,1]],PORT=[[0,540,0,1],[-290,-650,40,.92],[300,-650,40,.92],[0,-1180,0,1]];
-function place(){const L=innerHeight>innerWidth?PORT:LAND;objs.forEach(([o,j])=>{const[x,y,z,k]=L[j];o.position.set(x,y,z);o.scale.setScalar(k)})}
-addEventListener('resize',place);const hint=document.getElementById('hint'),frame=document.getElementById('frame');
-P.forEach((p,i)=>{
-  const anchor=mind.addCSSAnchor(i);const wrap=[];
-  build(p).forEach((el,j)=>{const o=new CSS3DObject(el);anchor.group.add(o);objs.push([o,j]);wrap.push(el);el.querySelector('.in').style.transitionDelay=(j*0.22)+'s'});
-  anchor.onTargetFound=()=>{seen++;hint.classList.remove('on');frame.classList.remove('on');
-    wrap.forEach(e=>e.classList.add('show'));wrap.forEach(e=>{const a=e.querySelector('.arc');if(a)a.style.strokeDashoffset=C*(1-p.actual/100)})};
-  anchor.onTargetLost=()=>{seen=Math.max(0,seen-1);wrap.forEach(e=>e.classList.remove('show'));wrap.forEach(e=>{const a=e.querySelector('.arc');if(a)a.style.strokeDashoffset=C});
-    if(!seen){hint.classList.add('on');frame.classList.add('on')}};
+const hint=document.getElementById('hint');let seen=0;
+function run(K){
+  document.querySelectorAll('#sw a').forEach(x=>{x.classList.toggle('on',+x.dataset.k==K);x.onclick=e=>{e.preventDefault();if(+x.dataset.k!=K)location.reload()}});
+  const mind=new MindARThree({container:document.getElementById('ar'),imageTargetSrc:K?'./targets_t.mind':'./targets_m.mind',maxTrack:1,uiScanning:'no',uiLoading:'yes',filterMinCF:0.0001,filterBeta:0.001});
+  const {renderer,cssRenderer,scene,cssScene,camera}=mind;
+  Object.assign(cssRenderer.domElement.style,{position:'absolute',top:'0',left:'0',zIndex:'5',pointerEvents:'none'});
+  const p=P[K];const an=mind.addCSSAnchor(0);const nodes=[];
+  build(p).forEach(([d,x,y,z])=>{const o=new CSS3DObject(d);o.position.set(x*.8,y*.8,z);o.scale.setScalar(.8);if(d.classList.contains('board3d')){o.rotation.x=.55;o.rotation.y=.35}an.group.add(o);nodes.push(d)});
+  an.onTargetFound=()=>{window.FOUND=(window.FOUND||'')+K;seen=1;hint.classList.remove('on');nodes.forEach(n=>n.classList.add('show'));nodes[0].querySelector('.arc').style.strokeDashoffset=C*(1-p.actual/100)};
+  an.onTargetLost=()=>{seen=0;nodes.forEach(n=>n.classList.remove('show'));nodes[0].querySelector('.arc').style.strokeDashoffset=C;hint.classList.add('on')};
+  return mind.start().then(()=>{document.getElementById('start').remove();document.getElementById('sw').style.display='flex';hint.classList.add('on');
+    renderer.setAnimationLoop(()=>{renderer.render(scene,camera);cssRenderer.render(cssScene,camera)})});
+}
+document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.go').forEach(x=>x.disabled=true);const t=b.textContent;b.textContent='جارٍ التشغيل…';
+  run(+b.dataset.k).catch(()=>{document.querySelectorAll('.go').forEach(x=>x.disabled=false);b.textContent=t});
 });
-place();
-document.getElementById('go').onclick=async()=>{
-  const b=document.getElementById('go');b.disabled=true;b.textContent='جارٍ التشغيل…';
-  try{await mind.start();document.getElementById('start').remove();hint.classList.add('on');frame.classList.add('on');
-    renderer.setAnimationLoop(()=>{renderer.render(scene,camera);cssRenderer.render(cssScene,camera)});}
-  catch(e){b.disabled=false;b.textContent='إعادة المحاولة';document.querySelector('#start small').textContent='تعذّر تشغيل الكاميرا: تأكد من السماح للمتصفح باستخدامها، ومن فتح الرابط عبر https.';}
-};
 </script>
 </body>
 </html>
