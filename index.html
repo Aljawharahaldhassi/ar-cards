@@ -101,17 +101,17 @@ function build(p){
   let t=0.15;const step=()=>{const v=t;t+=0.16;return v};
   const items=[];
   // ١) الدائرة والاسم: يسار البطاقة في صفها نفسه
-  items.push([el(box(`<div class="head"><div class="disc"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#E6EBF1" stroke-width="12"/><circle class="arc" cx="110" cy="110" r="100" fill="none" stroke="#C9AE6A" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1.5s ease .6s"/></svg><b>${ar(p.actual)}٪</b><small>المنجز فعليًا</small></div><div class="ttl"><h2>${p.title}</h2><div>${p.sub}</div></div></div>`,step())),-560-380,0,0]);
+  items.push([el(box(`<div class="head"><div class="disc"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#E6EBF1" stroke-width="12"/><circle class="arc" cx="110" cy="110" r="100" fill="none" stroke="#C9AE6A" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1.5s ease .6s"/></svg><b>${ar(p.actual)}٪</b><small>المنجز فعليًا</small></div><div class="ttl"><h2>${p.title}</h2><div>${p.sub}</div></div></div>`,step())),-720,65,0]);
   // ٢) المؤشرات: أزرار بيضاء تحت الاسم
-  items.push([el(`<div class="pills">${p.k.map(k=>box(`<div class="pill"><span><i></i>${k[0]}</span><b>${k[1]}</b></div>`,step())).join('')}</div>`),-560-350,-125-50-205,0]);
+  items.push([el(`<div class="pills">${p.k.map(k=>box(`<div class="pill"><span><i></i>${k[0]}</span><b>${k[1]}</b></div>`,step())).join('')}</div>`),-705,-100,0]);
   // ٣) آخر متابعة: تحت البطاقة بعرضها
-  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),0,-125-50-190,0]);
+  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),262,-220,0]);
   // ٤) صف الأيقونات أسفل الكل
-  const xs=[380,40,-300,-640,-980];
-  p.ic.forEach((c,i)=>items.push([el(box(`<div class="ic"><i>${I[c[0]]}</i><b>${c[1]}</b><span>${c[2]}</span></div>`,step(),true)),xs[i],-125-50-420-60-150,0]));
+  const xs=[-50,-152,-254,-356,-458];
+  p.ic.forEach((c,i)=>items.push([el(box(`<div class="ic"><i>${I[c[0]]}</i><b>${c[1]}</b><span>${c[2]}</span></div>`,step(),true)),xs[i],-215,0]));
   // ٥) لوحة المعالم واقفة ومائلة يسار الكل
   const ms=p.ms.map(m=>`<div class="ms"><span class="t">${m[0]}</span><span class="br"><u style="width:${m[2]}%"></u></span><b>${ar(m[2])}٪</b></div>`).join('');
-  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div>${ms}</div>`,step()),'board3d'),-1700,-330,160]);
+  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div>${ms}</div>`,step()),'board3d'),700,0,40]);
   return items;
 }
 
@@ -122,7 +122,7 @@ function run(K){
   const {renderer,cssRenderer,scene,cssScene,camera}=mind;
   Object.assign(cssRenderer.domElement.style,{position:'absolute',top:'0',left:'0',zIndex:'5',pointerEvents:'none'});
   const p=P[K];const an=mind.addCSSAnchor(0);const nodes=[];
-  build(p).forEach(([d,x,y,z])=>{const o=new CSS3DObject(d);o.position.set(x*.8,y*.8,z);o.scale.setScalar(.8);if(d.classList.contains('board3d')){o.rotation.x=.55;o.rotation.y=.35}an.group.add(o);nodes.push(d)});
+  build(p).forEach(([d,x,y,z])=>{const o=new CSS3DObject(d);o.position.set(x,y,z);o.scale.setScalar(.5);if(d.classList.contains('board3d')){o.rotation.y=-.4}an.group.add(o);nodes.push(d)});
   an.onTargetFound=()=>{window.FOUND=(window.FOUND||'')+K;seen=1;hint.classList.remove('on');nodes.forEach(n=>n.classList.add('show'));nodes[0].querySelector('.arc').style.strokeDashoffset=C*(1-p.actual/100)};
   an.onTargetLost=()=>{seen=0;nodes.forEach(n=>n.classList.remove('show'));nodes[0].querySelector('.arc').style.strokeDashoffset=C;hint.classList.add('on')};
   return mind.start().then(()=>{document.getElementById('start').remove();document.getElementById('sw').style.display='flex';hint.classList.add('on');
