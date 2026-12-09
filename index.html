@@ -109,17 +109,17 @@ function build(p){
   let t=0.15;const step=()=>{const v=t;t+=0.16;return v};
   const items=[];
   // ١) الدائرة والاسم: يسار البطاقة في صفها نفسه
-  items.push([el(box(`<div class="head"><div class="disc"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#E6EBF1" stroke-width="12"/><circle class="arc" cx="110" cy="110" r="100" fill="none" stroke="#C9AE6A" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1.5s ease .6s"/></svg><b>${ar(p.actual)}٪</b><small>المنجز فعليًا</small></div><div class="ttl"><h2>${p.title}</h2><div>${p.sub}</div></div></div>`,step())),-735,235,0]);
+  items.push([el(box(`<div class="head"><div class="disc"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#E6EBF1" stroke-width="12"/><circle class="arc" cx="110" cy="110" r="100" fill="none" stroke="#C9AE6A" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1.5s ease .6s"/></svg><b>${ar(p.actual)}٪</b><small>المنجز فعليًا</small></div><div class="ttl"><h2>${p.title}</h2><div>${p.sub}</div></div></div>`,step())),740,250,0]);
   // ٢) المؤشرات: أزرار بيضاء تحت الاسم
-  items.push([el(`<div class="pills">${p.k.map(k=>box(`<div class="pill"><span><i></i>${k[0]}</span><b>${k[1]}</b></div>`,step())).join('')}</div>`),-718,15,0]);
+  items.push([el(`<div class="pills">${p.k.map(k=>box(`<div class="pill"><span><i></i>${k[0]}</span><b>${k[1]}</b></div>`,step())).join('')}</div>`),723,40,0]);
   // ٣) آخر متابعة: تحت البطاقة بعرضها
-  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),0,-548,0]);
+  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),810,-325,0]);
   // ٤) صف الأيقونات أسفل الكل
-  const xs=[250,125,0,-125,-250];
-  p.ic.forEach((c,i)=>items.push([el(box(`<div class="ic"><i>${I[c[0]]}</i><b>${c[1]}</b><span>${c[2]}</span></div>`,step(),true)),xs[i],-398,0]));
+  const xs=[1042,926,810,694,578];
+  p.ic.forEach((c,i)=>items.push([el(box(`<div class="ic"><i>${I[c[0]]}</i><b>${c[1]}</b><span>${c[2]}</span></div>`,step(),true)),xs[i],-160,0]));
   // ٥) لوحة المعالم واقفة ومائلة يسار الكل
   const ms=p.ms.map(m=>`<div class="ms"><span class="t">${m[0]}</span><span class="br"><u style="width:${m[2]}%"></u></span><b>${ar(m[2])}٪</b></div>`).join('');
-  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div>${ms}</div>`,step()),'board3d'),701,0,20]);
+  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div>${ms}</div>`,step()),'board3d'),1310,0,20]);
   return items;
 }
 
@@ -130,8 +130,8 @@ function run(K){
   const {renderer,cssRenderer,scene,cssScene,camera}=mind;
   Object.assign(cssRenderer.domElement.style,{position:'absolute',top:'0',left:'0',zIndex:'5',pointerEvents:'none'});
   const p=P[K];const an=mind.addCSSAnchor(0);const nodes=[],objs=[];
-  build(p).forEach(([d,x,y,z])=>{const o=new CSS3DObject(d);o.userData.t=[x,y,z];o.position.set(0,0,0);o.scale.setScalar(.05);if(d.classList.contains('board3d')){o.userData.ry=-.4}an.group.add(o);nodes.push(d);objs.push(o)});
-  const ORDER=[0,1,8,3,4,5,6,7,2],GAP=.38,DUR=1.0;
+  build(p).forEach(([d,x,y,z])=>{const o=new CSS3DObject(d);o.userData.t=[x,y,z];o.position.set(0,0,0);o.scale.setScalar(.05);if(d.classList.contains('board3d')){o.userData.ry=-.3}an.group.add(o);nodes.push(d);objs.push(o)});
+  const ORDER=[0,1,3,4,5,6,7,2,8],GAP=.38,DUR=1.0;
   ORDER.forEach((gi,n)=>{const d=nodes[gi];d.dataset.st=n*GAP;
     d.querySelectorAll('.pop').forEach((q,j)=>q.style.transitionDelay=(n*GAP+(gi==1?j*.15:0))+'s');
     d.querySelectorAll('.float').forEach(q=>q.style.animationDelay=(n*GAP+DUR)+'s');
