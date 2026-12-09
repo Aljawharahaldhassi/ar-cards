@@ -109,17 +109,17 @@ function build(p){
   let t=0.15;const step=()=>{const v=t;t+=0.16;return v};
   const items=[];
   // ١) الدائرة والاسم: يسار البطاقة في صفها نفسه
-  items.push([el(box(`<div class="head"><div class="disc"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#E6EBF1" stroke-width="12"/><circle class="arc" cx="110" cy="110" r="100" fill="none" stroke="#C9AE6A" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1.5s ease .6s"/></svg><b>${ar(p.actual)}٪</b><small>المنجز فعليًا</small></div><div class="ttl"><h2>${p.title}</h2><div>${p.sub}</div></div></div>`,step())),740,250,0]);
+  items.push([el(box(`<div class="head"><div class="disc"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#E6EBF1" stroke-width="12"/><circle class="arc" cx="110" cy="110" r="100" fill="none" stroke="#C9AE6A" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1.5s ease .6s"/></svg><b>${ar(p.actual)}٪</b><small>المنجز فعليًا</small></div><div class="ttl"><h2>${p.title}</h2><div>${p.sub}</div></div></div>`,step())),740,405,0]);
   // ٢) المؤشرات: أزرار بيضاء تحت الاسم
-  items.push([el(`<div class="pills">${p.k.map(k=>box(`<div class="pill"><span><i></i>${k[0]}</span><b>${k[1]}</b></div>`,step())).join('')}</div>`),723,40,0]);
+  items.push([el(`<div class="pills">${p.k.map(k=>box(`<div class="pill"><span><i></i>${k[0]}</span><b>${k[1]}</b></div>`,step())).join('')}</div>`),723,190,0]);
   // ٣) آخر متابعة: تحت البطاقة بعرضها
-  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),810,-385,0]);
+  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),810,-225,0]);
   // ٤) صف الأيقونات أسفل الكل
   const xs=[1042,926,810,694,578];
-  p.ic.forEach((c,i)=>items.push([el(box(`<div class="ic"><i>${I[c[0]]}</i><b>${c[1]}</b><span>${c[2]}</span></div>`,step(),true)),xs[i],-160,0]));
+  p.ic.forEach((c,i)=>items.push([el(box(`<div class="ic"><i>${I[c[0]]}</i><b>${c[1]}</b><span>${c[2]}</span></div>`,step(),true)),xs[i],-15,0]));
   // ٥) لوحة المعالم واقفة ومائلة يسار الكل
   const ms=p.ms.map(m=>`<div class="ms"><span class="t">${m[0]}</span><span class="br"><u style="width:${m[2]}%"></u></span><b>${ar(m[2])}٪</b></div>`).join('');
-  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div><div class="mg">${ms}</div></div>`,step()),'board3d'),0,-370-.58*(200+Math.ceil(p.ms.length/2)*52)/2,0]);
+  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div><div class="mg">${ms}</div></div>`,step()),'board3d'),0,-345-.58*(200+Math.ceil(p.ms.length/2)*52)/2,0]);
   return items;
 }
 
