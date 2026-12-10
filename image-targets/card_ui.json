@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/card_ui_luminance.png",
+  "metadata": null,
+  "name": "card_ui",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 136,
+    "width": 1080,
+    "height": 1440,
+    "isRotated": true,
+    "originalWidth": 1080,
+    "originalHeight": 1712
+  },
+  "resources": {
+    "originalImage": "card_ui_original.png",
+    "croppedImage": "card_ui_cropped.png",
+    "thumbnailImage": "card_ui_thumbnail.png",
+    "luminanceImage": "card_ui_luminance.png"
+  },
+  "created": 1796914338624,
+  "updated": 1796914338624
+}
