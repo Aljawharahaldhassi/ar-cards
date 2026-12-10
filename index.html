@@ -1,166 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>المشاريع الوزارية بالواقع المعزز</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>قسم المشاريع والتحول المؤسسي — الواقع المعزز</title>
+<script crossorigin="anonymous" src="./external/8frame-1.5.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js" async crossorigin="anonymous" data-preload-chunks="slam"></script>
+<script src="https://cdn.jsdelivr.net/npm/@8thwall/xrextras@1/dist/xrextras.js" crossorigin="anonymous"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&display=swap');
-html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:"Noto Kufi Arabic",sans-serif;color:#10283F}
-#ar{position:fixed;inset:0}
-#start{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#fff}
-#start .org{color:#5B6B7F;font-size:15px;line-height:1.8}
-#start h1{font-size:clamp(26px,6vw,38px);margin:0}
-#start p{margin:0;max-width:28em;line-height:1.9;color:#33415c;font-size:17px}
-.gos{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.go{font:700 19px "Noto Kufi Arabic",sans-serif;background:#10283F;color:#fff;border:0;border-radius:40px;padding:14px 44px;min-height:56px;cursor:pointer}
-#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(255,255,255,.92);color:#10283F;padding:10px 22px;border-radius:30px;font-size:16px;display:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#hint.on{display:block}
-#sw{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:21;display:none;background:#fff;border-radius:30px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
-#sw a{font:600 14px "Noto Kufi Arabic",sans-serif;color:#10283F;text-decoration:none;padding:7px 16px;border-radius:26px;white-space:nowrap}
-#sw a.on{background:#10283F;color:#fff}
-
-/* تخطيط مرتب على شبكة حول البطاقة مثل فيديو بطاقة الأعمال */
-.el{direction:rtl;font-family:"Noto Kufi Arabic",sans-serif;color:#fff}
-.pop{opacity:0;transform:scale(.15) translateY(40px);transition:opacity .5s ease,transform .75s cubic-bezier(.18,1.45,.4,1)}
-.show .pop{opacity:1;transform:none}
-.float{animation:bob 3.2s ease-in-out infinite}
-.pop{transform:scale(.6)!important}.show .pop{transform:none!important}
-.ic i{position:relative}
-.ic i::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:4px dashed #C9AE6A;opacity:0;transition:opacity .6s}
-.show .ic i::after{opacity:.9;animation:spin 9s linear infinite}
-.ic i svg{transition:transform 1s cubic-bezier(.2,1.4,.4,1)}.ic i svg{transform:rotate(-180deg) scale(.3)}.show .ic i svg{transform:none}
-.disc::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:4px dashed rgba(201,174,106,.9);animation:spin 12s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.ms .br u{transition:width 1.2s cubic-bezier(.3,1,.4,1)}
-@keyframes bob{50%{transform:translateY(-10px)}}
-.shadow{filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
-.head{display:flex;align-items:center;gap:34px;width:760px}
-.disc{flex:none;width:220px;height:220px;border-radius:50%;background:#fff;color:#10283F;display:grid;place-items:center;position:relative}
-.disc svg{position:absolute;inset:0}
-.disc b{font-size:64px;line-height:1}
-.disc small{position:absolute;bottom:40px;font-size:20px;color:#5B6B7F}
-.ttl h2{margin:0;font-size:68px;line-height:1.2;text-shadow:0 3px 14px rgba(0,0,0,.7)}
-.ttl div{font-size:28px;opacity:.95;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.pills{width:700px}
-.pill{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#fff;color:#10283F;border-radius:60px;padding:14px 34px;margin:0 0 18px;font-size:27px}
-.pill b{font-size:34px;white-space:nowrap;color:#10283F}
-.pill i{font-style:normal;display:inline-block;width:14px;height:14px;border-radius:50%;background:#C9AE6A;margin-inline-end:12px}
-.note{width:1000px;background:#fff;color:#10283F;border-radius:22px;padding:26px 34px}
-.note .tp{display:flex;justify-content:space-between;align-items:center;font-size:24px;color:#5B6B7F;margin-bottom:8px}
-.note .tp b{color:#10283F;font-size:30px}
-.note p{margin:0;font-size:28px;line-height:1.75}
-.note .tag{display:inline-block;background:#F4EFE1;color:#7A6326;border-radius:30px;padding:2px 18px;font-size:22px}
-.ic{width:200px;text-align:center}
-.ic i{display:grid;place-items:center;width:140px;height:140px;margin:0 auto 12px;border-radius:50%;background:#fff}
-.ic svg{width:64px;height:64px}
-.ic b{display:block;width:fit-content;margin:0 auto;font-size:40px;font-weight:800;color:#10283F;background:#fff;border:3px solid #C9AE6A;border-radius:30px;padding:2px 20px;line-height:1.5;white-space:nowrap}
-.ic span{display:block;width:fit-content;margin:6px auto 0;font-size:22px;font-weight:700;color:#10283F;background:rgba(255,255,255,.95);border-radius:20px;padding:1px 14px;white-space:nowrap}
-.board .mg{display:grid;grid-template-columns:1fr 1fr;column-gap:60px}.board .ms{font-size:26px;grid-template-columns:1fr 220px 90px}.board h3{font-size:36px}.board{width:1720px;background:#fff;color:#10283F;border-radius:22px;padding:28px 30px}
-.board h3{margin:0 0 4px;font-size:34px}
-.board .sm{font-size:21px;color:#5B6B7F;margin-bottom:14px}
-.ms{display:grid;grid-template-columns:1fr 150px 70px;gap:12px;align-items:center;font-size:20px;padding:7px 0;border-bottom:1px solid #EEF1F5}
-.ms .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ms .br{height:12px;border-radius:12px;background:#E6EBF1;overflow:hidden}
-.ms .br u{display:block;height:100%;background:#C9AE6A;border-radius:12px}
-.ms b{font-size:26px;font-weight:800;color:#10283F;text-align:left}
+@font-face{font-family:K;src:url(fonts/noto-kufi-arabic-arabic-700-normal.woff2);font-weight:700}
+#start{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#10283F;color:#fff;font-family:K,sans-serif;text-align:center;padding:24px}
+#start h1{margin:0;font-size:26px;line-height:1.6}
+#start p{margin:0;color:#E3C98F;font-size:16px;line-height:1.8}
+#start button{font:700 20px K,sans-serif;background:#C9AE6A;color:#10283F;border:0;border-radius:40px;padding:14px 44px}
+#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;font:700 15px K,sans-serif;background:rgba(16,40,63,.85);color:#fff;padding:9px 20px;border-radius:30px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+#pick{position:fixed;left:0;right:0;top:16px;z-index:20;display:flex;gap:10px;justify-content:center;font-family:K,sans-serif}
+#pick button{font:700 15px K,sans-serif;background:rgba(255,255,255,.92);color:#10283F;border:2px solid #C9AE6A;border-radius:30px;padding:9px 16px}
+#pick button.on{background:#C9AE6A}
 </style>
-<script type="importmap">{"imports":{"three":"./libs/three.module.js","three/addons/":"./libs/addons/"}}</script>
 </head>
 <body>
-<div id="start">
-  <div class="org">الإدارة العامة للتعليم بمنطقة القصيم · إدارة التطوير والتحول<br>قسم المشاريع والتحول المؤسسي</div>
-  <h1>المشاريع الوزارية</h1>
-  <p>اختر المشروع، ثم أمسك الجوال بالعرض ووجّه الكاميرا إلى بطاقته كاملة حتى تملأ الشاشة، فتظهر بياناته حولها تباعًا.</p>
-  <div class="gos"><button class="go" data-k="0">المدرسة المركزية</button><button class="go" data-k="1">التدخلات العاجلة</button></div>
-</div>
-<div id="sw"><a href="#" data-k="0">المدرسة المركزية</a><a href="#" data-k="1">التدخلات العاجلة</a></div>
-<div id="ar" dir="ltr"></div>
-<div id="hint">أمسك الجوال بالعرض وقرّبه حتى تملأ البطاقة الشاشة</div>
 
-<script type="module">
-import {CSS3DObject} from 'three/addons/renderers/CSS3DRenderer.js';
-import {MindARThree} from './libs/mindar-image-three.prod.js';
+<div id="pick"><button data-k="cs">المدرسة المركزية</button><button data-k="ui">التدخلات العاجلة</button></div>
+<div id="hint">اختر البطاقة، ثم وجّه الكاميرا إليها</div>
 
-const I={
- flag:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M5 2h2v20H5zM8 3h11l-2.5 4L19 11H8z"/></svg>',
- doc:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M6 2h9l5 5v15H6zM14 3v5h5"/><path d="M9 12h8v1.6H9zM9 15.5h8v1.6H9z" fill="#fff"/></svg>',
- chart:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M3 20h18v2H3zM5 11h3v8H5zM10.5 6h3v13h-3zM16 13h3v6h-3z"/></svg>',
- cal:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M4 5h16v16H4zM7 2h2v5H7zM15 2h2v5h-2z"/><path d="M6 10h12v9H6z" fill="#fff"/><path d="M8 12h3v3H8z"/></svg>',
- school:'<svg viewBox="0 0 24 24" fill="#10283F"><path d="M12 2 2 8l10 6 10-6zM5 11v6l7 4 7-4v-6l-7 4z"/></svg>'
+<script>
+const AR={
+  cs:{tap:0,ics:5,pills:4,board:[1120,834]},
+  ui:{tap:1,ics:5,pills:4,board:[1120,1402]}
 };
-const P=[
- {title:"المدرسة المركزية",sub:"التنفيذ والمتابعة · قيد التنفيذ",actual:59,
-  k:[["الالتحاق: مسار المعلم المركزي","٤٨٪"],["الالتحاق: مسار المعلم الميسر","٣٤٪"],["المستوفون لكامل البرامج","٦٪"],["استكمال برنامج التفكير الناقد","١٩٪"]],
-  note:{t:"آخر متابعة: التقرير الثالث",d:"٧ ديسمبر ٢٠٢٦",x:"حصرٌ بالاسم لـ٢٧ معلمًا في المدرسة المركزية و٥٣ مرشحًا و٢١٧ منسوبًا في ٢٣ مدرسة ملحقة. ارتفع الالتحاق في نوفمبر إلى ٤٨٫١٪ لمسار المعلم المركزي و٣٤٫٠٪ لمسار المعلم الميسر."},
-  ic:[["flag","٦ من ٨","معالم مكتملة"],["doc","٥ من ٥","مخرجات منجزة"],["chart","٣","تقارير متابعة"],["school","٢٣","مدرسة ملحقة"],["cal","٧ ديسمبر","آخر تقرير"]],
-  ms:[["حصر المستهدفين واعتماد خط الأساس",10,100],["تحليل الفجوات واعتماد خطة إغلاقها",10,100],["فتح برنامج التفكير الناقد",5,100],["إصدار التقرير الثاني",5,100],["معالجة صلاحيات التسجيل",10,100],["استيفاء المعلمين المركزيين للبرامج",25,12],["استيفاء الميسرين للبرامج",20,4],["التحقق من الإتمام والتقرير الثالث",15,100]]},
- {title:"التدخلات العاجلة",sub:"التنفيذ والمتابعة · قيد التنفيذ",actual:62,
-  k:[["إنجاز الخطط التصحيحية","٦٦٪"],["المدارس المصنفة في مستوى «تقدم»","٣٢٪"],["متوسط الاختبار التشخيصي","٤٧٫٣٪"],["نتائج نافس لمدارس المبادرة","٢٤٫٧٪"]],
-  note:{t:"آخر متابعة: الزيارات الميدانية",d:"٢١ نوفمبر ٢٠٢٦",x:"بطاقات لتيسير الزيارات الميدانية لـ٢٧٦ مدرسة في ١٢ محافظة: ١١٩ في مستوى انطلاق، و٨٧ في مستوى تقدم، و٧٠ غير مقيّمة. وارتفعت نتائج نافس من ٢٢٫٤٪ إلى ٢٤٫٧٪."},
-  ic:[["school","٢٧٦","مدرسة مستهدفة"],["flag","٧ من ١٦","معالم مكتملة"],["doc","٦ من ٧","مخرجات منجزة"],["chart","٥٨","خطة تصحيحية"],["cal","٢١ نوفمبر","آخر متابعة"]],
-  ms:[["اعتماد المدارس وتصنيفها",16,100],["التشخيص التفصيلي",5,100],["رفع الجاهزية للعام الدراسي",5,100],["قرار حيال كل مدرسة",5,100],["اعتماد خطط الدعم الإشرافي",11,100],["تنمية الكفايات المهنية",5,100],["تثبيت تنفيذ خطط التدخل",7,100],["تعميق التدخلات",9,0],["تطوير الخطط العلاجية",4,0],["مراجعة منتصف المسار",3,0],["إطار الخطط الدراسية المرنة",5,0],["توجيه التدخلات نحو التحصيل",4,0],["الاستعداد لاختبارات نافس",3,0],["قياس أثر المبادرة",4,0],["دروس التقوية",10,80],["خطة الاستدامة والتطوير",4,0]]}
-];
-const AD="٠١٢٣٤٥٦٧٨٩",ar=v=>String(v).replace(/\d/g,d=>AD[d]);
-const C=2*Math.PI*100;
-const el=(html,cls='')=>{const d=document.createElement('div');d.className='el '+cls;d.innerHTML=html;return d};
-const box=(inner,delay,fl)=>`<div class="pop" style="transition-delay:${delay}s"><div class="shadow${fl?' float':''}" style="animation-delay:${delay}s">${inner}</div></div>`;
+const META={"cs_head": [821, 282], "cs_pill0": [756, 141], "cs_pill1": [756, 141], "cs_pill2": [756, 141], "cs_pill3": [756, 141], "cs_ic0": [278, 394], "cs_ic1": [278, 344], "cs_ic2": [278, 344], "cs_ic3": [278, 344], "cs_ic4": [278, 344], "cs_board": [1120, 834], "cs_note": [1032, 445], "ui_head": [779, 282], "ui_pill0": [756, 141], "ui_pill1": [756, 141], "ui_pill2": [756, 141], "ui_pill3": [756, 141], "ui_ic0": [278, 390], "ui_ic1": [278, 394], "ui_ic2": [278, 344], "ui_ic3": [278, 344], "ui_ic4": [278, 344], "ui_board": [1120, 1402], "ui_note": [1032, 445]};
+const PX=1/1000; // 1000 بكسل من التصميم = ارتفاع البطاقة
+const sz=n=>META[n].map(v=>v*PX);
 
-function build(p){
-  let t=0.15;const step=()=>{const v=t;t+=0.16;return v};
-  const items=[];
-  // ١) الدائرة والاسم: يسار البطاقة في صفها نفسه
-  items.push([el(box(`<div class="head"><div class="disc"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#E6EBF1" stroke-width="12"/><circle class="arc" cx="110" cy="110" r="100" fill="none" stroke="#C9AE6A" stroke-width="12" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1.5s ease .6s"/></svg><b>${ar(p.actual)}٪</b><small>المنجز فعليًا</small></div><div class="ttl"><h2>${p.title}</h2><div>${p.sub}</div></div></div>`,step())),740,405,0]);
-  // ٢) المؤشرات: أزرار بيضاء تحت الاسم
-  items.push([el(`<div class="pills">${p.k.map(k=>box(`<div class="pill"><span><i></i>${k[0]}</span><b>${k[1]}</b></div>`,step())).join('')}</div>`),723,190,0]);
-  // ٣) آخر متابعة: تحت البطاقة بعرضها
-  items.push([el(box(`<div class="note"><div class="tp"><span class="tag">${p.note.t}</span><b>${p.note.d}</b></div><p>${p.note.x}</p></div>`,step())),810,-225,0]);
-  // ٤) صف الأيقونات أسفل الكل
-  const xs=[1042,926,810,694,578];
-  p.ic.forEach((c,i)=>items.push([el(box(`<div class="ic"><i>${I[c[0]]}</i><b>${c[1]}</b><span>${c[2]}</span></div>`,step(),true)),xs[i],-15,0]));
-  // ٥) لوحة المعالم واقفة ومائلة يسار الكل
-  const ms=p.ms.map(m=>`<div class="ms"><span class="t">${m[0]}</span><span class="br"><u style="width:${m[2]}%"></u></span><b>${ar(m[2])}٪</b></div>`).join('');
-  items.push([el(box(`<div class="board"><h3>المعالم ونسب إنجازها</h3><div class="sm">نسبة الإنجاز = مجموع (الوزن × الإنجاز) ÷ ١٠٠</div><div class="mg">${ms}</div></div>`,step()),'board3d'),0,-345-.58*(200+Math.ceil(p.ms.length/2)*52)/2,0]);
-  return items;
-}
-
-const hint=document.getElementById('hint');let seen=0;
-function run(K){
-  document.querySelectorAll('#sw a').forEach(x=>{x.classList.toggle('on',+x.dataset.k==K);x.onclick=e=>{e.preventDefault();if(+x.dataset.k!=K)location.reload()}});
-  const mind=new MindARThree({container:document.getElementById('ar'),imageTargetSrc:K?'./targets_t.mind':'./targets_m.mind',maxTrack:1,uiScanning:'no',uiLoading:'yes',filterMinCF:0.0001,filterBeta:0.001});
-  const {renderer,cssRenderer,scene,cssScene,camera}=mind;
-  Object.assign(cssRenderer.domElement.style,{position:'absolute',top:'0',left:'0',zIndex:'5',pointerEvents:'none'});
-  const p=P[K];const an=mind.addCSSAnchor(0);const nodes=[],objs=[];
-  build(p).forEach(([d,x,y,z])=>{const o=new CSS3DObject(d);o.userData.t=[x,y,z];o.position.set(0,0,0);o.scale.setScalar(.05);if(d.classList.contains('board3d')){o.userData.ry=0}an.group.add(o);nodes.push(d);objs.push(o)});
-  const ORDER=[0,1,3,4,5,6,7,2,8],GAP=.38,DUR=1.0;
-  ORDER.forEach((gi,n)=>{const d=nodes[gi];d.dataset.st=n*GAP;
-    d.querySelectorAll('.pop').forEach((q,j)=>q.style.transitionDelay=(n*GAP+(gi==1?j*.15:0))+'s');
-    d.querySelectorAll('.float').forEach(q=>q.style.animationDelay=(n*GAP+DUR)+'s');
-    d.querySelectorAll('.ic i svg').forEach(q=>q.style.transitionDelay=(n*GAP+.3)+'s')});
-  {const d=nodes[8],st=7*GAP+DUR;d.dataset.st=st;d.querySelectorAll('.pop').forEach(q=>q.style.transitionDelay=st+'s')}
-  // count-up for every number
-  const EN=t=>t.replace(/[٠-٩]/g,c=>AD.indexOf(c)).replace(/٫/g,'.');
-  const nums=[];nodes.forEach(d=>d.querySelectorAll('.disc b,.pill b,.ic b,.ms b').forEach(b=>{b.dataset.o=b.textContent;nums.push([b,+nodes.find(n=>n.contains(b)).dataset.st])}));
-  const bars=[];nodes.forEach(d=>d.querySelectorAll('.ms .br u').forEach(u=>{u.dataset.w=u.style.width;u.style.width='0';bars.push([u,+d.dataset.st])}));
-  let t0=null;
-  const ease=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-  function tick(){if(t0==null)return;const now=(performance.now()-t0)/1000;
-    objs.forEach((o,i)=>{const st=+nodes[i].dataset.st;let k=Math.min(1,Math.max(0,(now-st)/DUR));const e=ease(k);const [x,y,z]=o.userData.t;
-      const sx=Math.max(-500,Math.min(500,x)),sy=Math.max(-315,Math.min(315,y));o.position.set(sx+(x-sx)*e,sy+(y-sy)*e,z*e);o.scale.setScalar(.58*Math.max(.02,Math.min(1.08,e)));o.rotation.y=(o.userData.ry||0)*Math.min(1,e)});
-    nums.forEach(([b,st])=>{const k=Math.min(1,Math.max(0,(now-st-.3)/1.4));const e=1-Math.pow(1-k,3);
-      b.textContent=b.dataset.o.replace(/[٠-٩]+(?:٫[٠-٩]+)?/g,m=>{const v=parseFloat(EN(m));const dec=m.includes('٫')?(m.split('٫')[1].length):0;return ar((v*e).toFixed(dec)).replace('.','٫')})});}
-  an.onTargetFound=()=>{window.FOUND=(window.FOUND||'')+K;seen=1;hint.classList.remove('on');
-    if(t0==null){t0=performance.now();nodes.forEach(n=>n.classList.add('show'));
-      setTimeout(()=>nodes[0].querySelector('.arc').style.strokeDashoffset=C*(1-p.actual/100),300);
-      bars.forEach(([u,st])=>setTimeout(()=>u.style.width=u.dataset.w,(st+.4)*1000))}
-    else nodes.forEach(n=>n.classList.add('show'))};
-  an.onTargetLost=()=>{seen=0;hint.classList.add('on')};
-  return mind.start().then(()=>{document.getElementById('start').remove();document.getElementById('sw').style.display='flex';hint.classList.add('on');
-    renderer.setAnimationLoop(()=>{tick();renderer.render(scene,camera);cssRenderer.render(cssScene,camera)})});
-}
-document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.go').forEach(x=>x.disabled=true);const t=b.textContent;b.textContent='جارٍ التشغيل…';
-  run(+b.dataset.k).catch(()=>{document.querySelectorAll('.go').forEach(x=>x.disabled=false);b.textContent=t});
+// يربط محتوى كل بطاقة بموضعها، ويبقيه ثابتًا في المكان إذا خرجت البطاقة من الكادر
+AFRAME.registerComponent('card-anchor',{
+  schema:{name:{type:'string'}},
+  init(){
+    this.found=false;
+    const sc=this.el.sceneEl,hint=document.getElementById('hint');
+    const upd=({detail})=>{
+      if(detail.name!==this.data.name||'card_'+CHOSEN!==detail.name)return;
+      const o=this.el.object3D;o.position.copy(detail.position);o.quaternion.copy(detail.rotation);o.scale.set(detail.scale,detail.scale,detail.scale);
+      o.visible=true;
+      if(!this.found){this.found=true;hint.style.opacity=0;this.el.emit('go',null,false);this.el.querySelectorAll('a-entity,a-image,a-video,a-plane').forEach(c=>c.emit('go',null,false));}
+    };
+    sc.addEventListener('xrimagefound',upd);sc.addEventListener('xrimageupdated',upd);
+    this.el.object3D.visible=false;
+  }
 });
+
+// عنصر يطفو بهدوء ويظهر بتتابع
+AFRAME.registerComponent('pop',{
+  schema:{delay:{default:0},bob:{default:.018}},
+  init(){
+    const el=this.el,s=el.getAttribute('scale')||{x:1,y:1,z:1},p=el.getAttribute('position');
+    el.setAttribute('scale','0.001 0.001 0.001');
+    el.setAttribute('animation__in',`property:scale;to:${s.x} ${s.y} ${s.z};dur:900;delay:${this.data.delay};easing:easeOutElastic;startEvents:go`);
+    el.setAttribute('animation__bob',`property:position;from:${p.x} ${p.y} ${p.z};to:${p.x} ${p.y} ${p.z+this.data.bob};dur:${1800+Math.random()*600};dir:alternate;loop:true;easing:easeInOutSine;delay:${this.data.delay+900};startEvents:go`);
+  }
+});
+
+function img(src,w,h,attrs=''){return `<a-image src="${src}" width="${w}" height="${h}" transparent="true" ${attrs}></a-image>`}
+
+function build(k){
+  const c=AR[k],L=[];
+  // الشاشة: مفصلها على الحافة العليا للبطاقة، تنفتح منها وتقف فوقها
+  L.push(`<a-image src="img/shadow.png" width="1.5" height=".5" position="0 .52 .002" transparent="true" opacity="0" animation__sh="property:material.opacity;to:.85;dur:1200;delay:300;startEvents:go"></a-image>`);
+  L.push(`<a-entity class="hinge" position="0 .5 .006" rotation="0 0 0" animation__open="property:rotation;to:78 0 0;dur:1400;delay:300;easing:easeOutBack;startEvents:go" animation__close="property:rotation;to:0 0 0;dur:900;easing:easeInQuad;startEvents:close" animation__reopen="property:rotation;to:78 0 0;dur:1200;easing:easeOutBack;startEvents:reopen">
+    <a-video class="cantap panel" src="#v_${k}" width="1.42" height=".896" position="0 .448 0"></a-video>
+    <a-plane width="1.47" height=".946" position="0 .448 -.004" color="#C9AE6A"></a-plane>
+  </a-entity>`);
+  // الرأس: النسبة والاسم
+  const [hw,hh]=sz(`${k}_head`);
+  L.push(`<a-entity position="1.2 .5 .42" rotation="55 0 0"><a-entity pop="delay:1400">${img(`img/${k}_head.png`,hw,hh,'class="cantap head"')}</a-entity></a-entity>`);
+  // المؤشرات
+  for(let i=0;i<c.pills;i++){const [w,h]=sz(`${k}_pill${i}`);
+    L.push(`<a-entity position="1.25 ${.18-i*.17} ${.26-i*.03}" rotation="55 0 0"><a-entity pop="delay:${1700+i*180}">${img(`img/${k}_pill${i}.png`,w*.85,h*.85)}</a-entity></a-entity>`);}
+  // الأيقونات أمام البطاقة
+  for(let i=0;i<c.ics;i++){const [w,h]=sz(`${k}_ic${i}`);const x=.84-i*.42;
+    L.push(`<a-image src="img/shadow.png" width=".36" height=".14" position="${x} -.72 .003" transparent="true" opacity=".6"></a-image>`);
+    L.push(`<a-entity position="${x} -.72 ${.22}" rotation="60 0 0"><a-entity pop="delay:${2400+i*170};bob:.03">${img(`img/${k}_ic${i}.png`,w*.95,h*.95,`position="0 ${h*.95/2} 0" ${i===c.tap?'class="cantap tapic"':''}`)}</a-entity></a-entity>`);}
+  // لوحتا التفاصيل: تنفتحان باللمس
+  const [bw,bh]=sz(`${k}_board`),[nw,nh]=sz(`${k}_note`);const bs=1.5/bw;
+  L.push(`<a-entity class="detail board" position="0 -.1 1.0" rotation="62 0 0" scale=".001 .001 .001" visible="false">${img(`img/${k}_board.png`,bw*bs,bh*bs,'class="cantap closer"')}</a-entity>`);
+  L.push(`<a-entity class="detail note" position="0 -.1 1.0" rotation="62 0 0" scale=".001 .001 .001" visible="false">${img(`img/${k}_note.png`,nw*bs,nh*bs,'class="cantap closer"')}</a-entity>`);
+  return `<a-entity card-anchor="name: card_${k}" data-k="${k}"><a-entity scale=".75 .75 .75">${L.join('')}</a-entity></a-entity>`;
+}
+
+// اللمس: الأيقونة تفتح لوحة المعالم، والرأس يفتح آخر متابعة، واللوحة تُغلق بلمسها، والشاشة تعيد الفيديو
+function openDetail(root,sel){
+  root.querySelectorAll('.detail').forEach(d=>{if(!d.classList.contains(sel))hide(d)});
+  const d=root.querySelector('.'+sel);d.setAttribute('visible',true);
+  d.removeAttribute('animation__s');d.setAttribute('animation__s','property:scale;from:.05 .05 .05;to:1 1 1;dur:700;easing:easeOutBack');
+}
+function hide(d){if(!d.getAttribute('visible'))return;d.removeAttribute('animation__s');d.setAttribute('animation__s','property:scale;to:.001 .001 .001;dur:400;easing:easeInQuad');setTimeout(()=>d.setAttribute('visible',false),420)}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const scene=document.querySelector('a-scene');
+  scene.insertAdjacentHTML('beforeend',build('cs')+build('ui'));
+  scene.addEventListener('click',e=>{
+    const t=e.target,root=t.closest('[card-anchor]');if(!root)return;
+    if(t.classList.contains('tapic'))openDetail(root,'board');
+    else if(t.classList.contains('head'))openDetail(root,'note');
+    else if(t.classList.contains('closer'))hide(t.closest('.detail'));
+    else if(t.classList.contains('panel')){const v=document.getElementById('v_'+root.dataset.k);v.currentTime=0;v.play();root.querySelector('.hinge').emit('reopen');}
+  });
+  document.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>choose(b.dataset.k));
+  document.querySelectorAll('[card-anchor]').forEach(root=>{
+    const k=root.dataset.k,v=document.getElementById('v_'+k);
+    root.addEventListener('go',()=>{setTimeout(()=>{v.dataset.live=1;v.currentTime=0;v.play().catch(()=>{})},700)},{once:true});
+    v.addEventListener('ended',()=>root.querySelector('.hinge').emit('close'));
+  });
+  // فتح تشغيل الفيديو على الآيفون مع أول لمسة
+  const unlock=()=>{['v_cs','v_ui'].forEach(id=>{const v=document.getElementById(id);if(v.paused&&!v.dataset.u){v.dataset.u=1;v.play().then(()=>{if(!v.dataset.live){v.pause();v.currentTime=0}}).catch(()=>{})}})};
+  ['touchend','click'].forEach(ev=>document.addEventListener(ev,unlock,{once:true,capture:true}));
+});
+
+// نفعّل بطاقة واحدة فقط في كل مرة، لأن تصميم البطاقتين متشابه
+let CHOSEN=null;const TD={};
+const applyTarget=()=>{if(!CHOSEN||!window.XR8||!TD[CHOSEN])return;XR8.XrController.configure({imageTargetData:[TD[CHOSEN]]});
+  document.querySelectorAll('[card-anchor]').forEach(a=>{if(a.dataset.k!==CHOSEN)a.object3D.visible=false})};
+window.choose=k=>{CHOSEN=k;document.querySelectorAll('#pick button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  document.getElementById('hint').textContent='وجّه الكاميرا إلى بطاقة '+(k==='cs'?'المدرسة المركزية':'التدخلات العاجلة');document.getElementById('hint').style.opacity=1;applyTarget()};
+const onxrloaded=async()=>{
+  for(const n of ['cs','ui'])TD[n]=await fetch(`image-targets/card_${n}.json`).then(r=>r.json());
+  XR8.XrController.configure({imageTargetData:[]});applyTarget();
+};
+window.XR8?onxrloaded():window.addEventListener('xrloaded',onxrloaded);
 </script>
+
+<a-scene xrextras-loading xrextras-runtime-error renderer="colorManagement:true" xrweb="disableWorldTracking:false">
+  <a-assets>
+    <video id="v_cs" src="videos/cs.mp4" muted playsinline webkit-playsinline crossorigin="anonymous" preload="auto"></video>
+    <video id="v_ui" src="videos/ui.mp4" muted playsinline webkit-playsinline crossorigin="anonymous" preload="auto"></video>
+  </a-assets>
+  <a-camera position="0 4 10" raycaster="objects: .cantap" cursor="fuse: false; rayOrigin: mouse;"></a-camera>
+  <a-light type="ambient" intensity="1.2"></a-light>
+</a-scene>
 </body>
 </html>
